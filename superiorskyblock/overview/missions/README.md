@@ -68,20 +68,44 @@ You can read more about it [here](statisticsmissions.md).
 
 The root folder for missions is the "categories" folder, located in `modules/missions/categories`. This folder should contain only folders, each represents a different missions-category. Each category folder can contain unlimited amount of files, each represents a different mission inside that category. The name of the missions will be the same as the name of the file representing your mission.
 
+The name of a mission is its identifier, and it is the one you should use in commands, placeholders and the `required-missions` section. If you want players to see a different name, give the mission a `display-name`.
+
+### Mission categories
+
+Each category folder must also have a section with the same name under `categories` in `modules/missions/config.yml`:
+
+```yaml
+categories:
+  miner:                      # The name of the category folder.
+    display-name: 'Miner'     # The name of the category that is shown to players.
+    slot: 20                  # The slot of the category in the missions menu.
+```
+
+`display-name`: The name of the category that is shown to players, such as in the title of the [missions-category menu](../menus/missions-category-menu.md). Supports color codes. If not set, the name of the category will be used. \
+`slot`: The slot of the category in the missions menu.
+
+{% hint style="info" %}
+Older configurations have a `name` section instead of `display-name`. It still works, but it also changes the identifier of the category, so it's recommended to rename it to `display-name`. If your `name` was different from the name of the folder, make sure to use the folder's name in your placeholders and commands after the change.\
+\
+If the title of your missions-category menu still uses `{0}`, replace it with `{1}` so the display name will be shown.
+{% endhint %}
+
 ## Create your first mission
 
 Here you'll understand how to create your own mission. All the missions have the follow the same concept, but in this tutorial I chose to customize my own lumberjack mission!
 
-I first start with setting basic information (name & mission type):
+I first start with setting basic information (display name & mission type):
 
 ```yaml
 mission-file: BlocksMissions    # I am using the BlocksMissions jar as it knows how to handle block breaking.
+display-name: 'Lumberjack'      # The name of the mission that is shown to players.
 ```
 
 After that, I start giving it some more advanced settings. I want my players to only gain progress from natural blocks spawning, I want the mission to be reset upon disbanding of an island, and I want them to be able to use the mission if they are above island level of 250.
 
 ```yaml
 mission-file: BlocksMissions
+display-name: 'Lumberjack'
 
 only-natural-blocks: true             # Make sure only natural blocks are counted.
 disband-reset: true                   # Resetting the mission upon island disband.
@@ -97,6 +121,7 @@ Now, I will configure three important things:
 
 ```yaml
 mission-file: BlocksMissions
+display-name: 'Lumberjack'
 
 only-natural-blocks: true
 disband-reset: true
@@ -125,7 +150,7 @@ rewards:
      type: OAK_SAPLING   # The item's type
      amount: 16          # The item's amount.
  commands:               # Commands that will be executed upon completion.
-   - 'is admin msg %player% &e&lMission | &7Successfully finished the mission Lumberjack!'
+   - 'is admin msg %player% &e&lMission | &7Successfully finished the mission %mission_display_name%!'
 
 # Settings related to the icon in the missions menu.
 icons:
@@ -184,6 +209,7 @@ As you might have noticed, I used some built-in placeholders, such as {0} and {1
 {percentage\_\<block>} - Used as a percentage placeholder for a specific block.
 
 That's it! The mission is now setup and ready to be used. There are more settings that can be applied to all the missions:\
+`display-name`: The name of the mission that is shown to players in chat messages. Supports color codes. If not set, the name of the mission will be used. It doesn't change the names of the icons in the menu, which are configured in the `icons` section. \
 `required-missions`: A list of missions that must be completed before completion of the mission. \
 `required-checks`: A list of checks which depend on placeholders that needs to be checked before completion of the mission. \
 `only-show-if-required-completed`: Whether or not the mission should only be shown in menus when the required missions & checks are completed. \
@@ -193,6 +219,15 @@ That's it! The mission is now setup and ready to be used. There are more setting
 `leave-reset`: Whether or not the mission should be reset when leaving an island (used for player-missions).\
 `reset-amount`: The amount of times a mission can be completed. \
 `rewards.items`: A list of items that will be given to players when they complete the mission. `rewards.commands`: A list of commands that will be executed when players complete the mission. `icons.not-completed`: The item that will be shown in the menu when the mission is not completed. `icons.can-complete`: The item that will be shown in the menu when the mission can be completed. `icons.completed`: The item that will be shown in the menu when the mission is completed.&#x20;
+
+You can use the following placeholders in the rewards of the mission:
+
+| `rewards.commands`       | `rewards.items` (name & lore) | Description                                                                                           |
+| ------------------------ | ----------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `%mission%`              | `{0}`                         | The name of the mission (identifier).                                                                 |
+| `%mission_display_name%` | `{3}`                         | The display name of the mission.                                                                      |
+| `%player%`               | `{1}`                         | The name of the player that completed the mission.                                                    |
+| `%island%`               | `{2}`                         | The name of the island, or its leader's name if it has no name. Only available for islands missions.  |
 
 ## Create your own mission jar
 

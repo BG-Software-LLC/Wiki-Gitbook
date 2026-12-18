@@ -36,6 +36,9 @@ Configuration Section
 # The mission file to use
 mission-file: FarmingMissions
 
+# The display name of the mission.
+display-name: 'Farmer I'
+
 # Whether the mission should be given when completing all requirements.
 auto-reward: true
 

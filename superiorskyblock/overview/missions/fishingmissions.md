@@ -20,6 +20,9 @@ Configuration Section
 # The mission file to use
 mission-file: FishingMissions
 
+# The display name of the mission.
+display-name: 'Fisherman I'
+
 # Whether the mission should be given when completing all requirements.
 auto-reward: true
 

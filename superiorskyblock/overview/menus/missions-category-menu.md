@@ -8,7 +8,9 @@ description: Here you'll find how to make your own missions category menu from s
 
 First, give your menu a custom name by adding a `title (string)` section. After that, you may configure other general options of your menu: `previous-menu (boolean)` to enable opening of previous menu when closing the menu; `type (string)` to set the inventory-type of the menu; `open-sound (sound)` for setting a custom sound when opening the menu.
 
-The title of this menu supports a custom placeholder: {0} - the name of the category.
+The title of this menu supports custom placeholders: \
+{0} - The name of the category (identifier). \
+{1} - The display name of the category.
 
 {% hint style="info" %}
 You may find a list of valid inventory-types [on this link](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/inventory/InventoryType.html).
@@ -79,7 +81,7 @@ In this section you can configure required-permissions for your items that playe
 This is the default missions-category menu, which includes most of the technics and features stated in this tutorial.
 
 ```yaml
-title: '&l{0} Missions'
+title: '&l{1} Missions'
 previous-menu: true
 
 pattern:

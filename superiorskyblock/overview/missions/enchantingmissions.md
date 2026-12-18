@@ -46,6 +46,9 @@ Yes
 # The mission file to use
 mission-file: EnchantingMissions
 
+# The display name of the mission.
+display-name: 'Enchanter I'
+
 # Whether the mission should be given when completing all requirements.
 auto-reward: true
 

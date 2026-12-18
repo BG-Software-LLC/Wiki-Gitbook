@@ -50,6 +50,9 @@ Boolean (true/false)
 # The mission file to use
 mission-file: BlocksMissions
 
+# The display name of the mission.
+display-name: 'Miner I'
+
 # Whether the mission should be given when completing all requirements.
 auto-reward: true
 

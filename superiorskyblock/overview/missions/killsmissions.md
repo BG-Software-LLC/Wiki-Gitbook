@@ -20,6 +20,9 @@ Configuration Section
 # The mission file to use
 mission-file: KillsMissions
 
+# The display name of the mission.
+display-name: 'Slayer I'
+
 # Whether the mission should be given when completing all requirements.
 auto-reward: true
 

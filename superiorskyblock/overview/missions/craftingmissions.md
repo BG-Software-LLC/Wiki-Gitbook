@@ -20,6 +20,9 @@ Configuration Section
 # The mission file to use
 mission-file: CraftingMissions
 
+# The display name of the mission.
+display-name: 'Crafter I'
+
 # Whether the mission should be given when completing all requirements.
 auto-reward: true
 

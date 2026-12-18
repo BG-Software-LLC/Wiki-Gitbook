@@ -42,6 +42,9 @@ String
 # The mission file to use
 mission-file: IslandMissions
 
+# The display name of the mission.
+display-name: 'Nether Explorer'
+
 # Whether the mission should be given when completing all requirements.
 auto-reward: true
 
